@@ -55,7 +55,7 @@ Microsoft Foundry uses projects to organize models, resources, data, and other a
 
 At the core of any generative AI project, there's at least one generative AI model.
 
-1.  Now you're ready to explore models. On the **Discover** page, select the **Models** tab to view the Microsoft Foundry model catalog.
+1.  Now you're ready to explore models. Select the **Catalog** on the side panel and select **Models** tab to view the Microsoft Foundry model catalog.
 
 1. Search for the `gpt-5.2` model, and then select it in the search results to view its model card.
 
@@ -89,8 +89,8 @@ At the core of any generative AI project, there's at least one generative AI mod
 
     ![Screenshot of the Manage tab in Foundry portal.](../media/ai-foundry-manage.png)
 
-    - The *resource* level relates to the **Foundry** resource that was created in Azure to support your project. This resource includes connections to Foundry Services and models; and provides a central place to manage user access to AI development projects.
-    - The *project* level relates to your individual project, where you can add and manage project-specific resources. A resource can support multiple projects (the first one created is the resource's *default* project).
+    - The *Resource details* relates to the **Foundry** resource that was created in Azure to support your project. This resource includes connections to Foundry Services and models; and provides a central place to manage user access to AI development projects.
+    - The *Project details* relates to your individual project, where you can add and manage project-specific resources. A resource can support multiple projects (the first one created is the resource's *default* project).
 
 1. Select the link to the **Parent resource** associated with the project.
 
@@ -98,12 +98,12 @@ At the core of any generative AI project, there's at least one generative AI mod
 
     Note that the Foundry resource has an *endpoint*, through which client applications can access resource-level functionality (such as Foundry Tools that are shared across all projects in the resource).
 
-1. In the top menu bar, select **Home** to return to the project home page.
-1. Note the key, project endpoint, and Azure OpenAI endpoint.
+1. In the top menu bar, select **Home**(By clicking on the **Microsoft Foundry** logo) to return to the project home page.
+1. Note the API key, project endpoint, and Azure OpenAI endpoint.
 
     This information is used to connect to your project-level resouces from client applications.
 
-    - The *key* is used for key-based authentication to models and tools (though in most production scenarios you should consider using Microsoft Entra ID authentication based on authenticated user and application identities).
+    - The *API key* is used for key-based authentication to models and tools (though in most production scenarios you should consider using Microsoft Entra ID authentication based on authenticated user and application identities).
     - The *project endpoint* is used to access models provided directly in Foundry (including OpenAI models) using the OpenAI **Responses** API, and to access Foundry-specific APIs (such as the Foundry Agent service).
     - The *OpenAI endpoint* is used to access models using OpenAI APIs, including the **Chat Completions** API and the **Responses** API.
 

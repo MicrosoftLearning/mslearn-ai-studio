@@ -57,7 +57,7 @@ Microsoft Foundry uses projects to organize models, resources, data, and other a
 
 Next, let's deploy a model that you'll use to get a performance baseline.
 
-1.  Now you're ready to explore models. On the **Discover** page, select the **Models** tab to view the Microsoft Foundry model catalog.
+1.  Now you're ready to explore models. Select **Catalog** on the side panel, and then select the **Models** tab to view the Microsoft Foundry model catalog.
 1. In the model catalog, search for `gpt-4.1` (not *gpt-4.1-mini* or *gpt-4.1-nano*).
 1. Review the model card, and then deploy it using the default settings.
 1. When the model has been deployed, it will open in the model playground.
