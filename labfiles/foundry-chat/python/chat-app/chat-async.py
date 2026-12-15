@@ -2,7 +2,9 @@ import os
 from dotenv import load_dotenv
 
 # import namespaces for async
-
+import asyncio
+from openai import AsyncOpenAI
+from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
 
 
 async def main(): 
@@ -17,7 +19,14 @@ async def main():
         model_deployment = os.getenv("MODEL_DEPLOYMENT")
 
         # Initialize an async OpenAI client
+        token_provider = get_bearer_token_provider(
+            DefaultAzureCredential(), "https://ai.azure.com/.default"
+        )
 
+        async_client = AsyncOpenAI(
+            base_url = azure_openai_endpoint,
+            api_key = token_provider
+        )
         
 
         # Track responses
@@ -33,6 +42,15 @@ async def main():
                 continue
 
             # Await an asynchronous response
+            response = await async_client.responses.create(
+                model=model_deployment,
+                input=input_text,
+                instructions="You are a helpful AI assistant that answers questions and provides information.",
+                previous_response_id= last_response_id
+            )
+            assistant_output = response.output_text
+            print("Assistant: ", assistant_output)
+            last_response_id = response.id
 
             
 
@@ -41,6 +59,7 @@ async def main():
 
     finally:
         # Close the async client session
+        await async_client.close()
 
 
 
